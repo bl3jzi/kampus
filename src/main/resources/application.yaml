@@ -1,0 +1,17 @@
+spring:
+  application:
+    name: kampus
+  datasource:
+    url: jdbc:postgresql://localhost:5432/kampus
+    username: kampus
+    password: kampus
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
