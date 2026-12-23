@@ -1,6 +1,7 @@
 package pl.bl3jzi.kampus.common;
 
 import java.util.List;
+import org.hibernate.query.sqm.UnknownPathException;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.data.core.PropertyReferenceException;
 import org.springframework.http.HttpHeaders;
@@ -13,6 +14,7 @@ import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 import org.springframework.web.context.request.WebRequest;
 import org.springframework.web.servlet.mvc.method.annotation.ResponseEntityExceptionHandler;
+import pl.bl3jzi.kampus.group.CapacityBelowTakenException;
 
 @RestControllerAdvice
 public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
@@ -28,10 +30,20 @@ public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
         return problem(HttpStatus.CONFLICT, "DATA_CONFLICT", "Request conflicts with existing data");
     }
 
+    @ExceptionHandler(CapacityBelowTakenException.class)
+    ProblemDetail handleCapacityBelowTaken(CapacityBelowTakenException exception) {
+        return problem(HttpStatus.CONFLICT, "CAPACITY_BELOW_TAKEN", exception.getMessage());
+    }
+
     @ExceptionHandler(PropertyReferenceException.class)
     ProblemDetail handleUnknownSortField(PropertyReferenceException exception) {
         String detail = "Unknown sort field: " + exception.getPropertyName();
         return problem(HttpStatus.BAD_REQUEST, "INVALID_SORT", detail);
+    }
+
+    @ExceptionHandler(UnknownPathException.class)
+    ProblemDetail handleUnknownSortFieldInQuery() {
+        return problem(HttpStatus.BAD_REQUEST, "INVALID_SORT", "Unknown sort field");
     }
 
     @Override
