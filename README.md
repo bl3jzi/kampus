@@ -52,7 +52,7 @@ Oczekiwana odpowiedź: `{"status":"UP"}`.
 
 - [x] Setup: Spring Boot, PostgreSQL w Dockerze, Flyway, Testcontainers
 - [x] Schemat bazy w migracjach Flyway
-- [ ] CRUD: studenci, przedmioty, grupy, tury zapisów
+- [x] CRUD: studenci, przedmioty, grupy, tury zapisów
 - [ ] Dane testowe i CI
 - [ ] Zapisy z regułami R1–R4
 - [ ] Test współbieżności i strategie blokowania
