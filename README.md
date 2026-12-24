@@ -2,7 +2,7 @@
 
 **KAMPUS** (Kompletny Akademicki Moduł Planowania i Usług Studenckich): backend zapisów na zajęcia, który nie przepełnia grup, gdy 2000 studentów klika o północy.
 
-> Projekt w trakcie budowy. Gotowy jest szkielet aplikacji i środowisko uruchomieniowe. Postęp: sekcja [Status](#status).
+> Projekt w trakcie budowy. Gotowe są szkielet aplikacji, środowisko uruchomieniowe i schemat bazy. Postęp: sekcja [Status](#status).
 
 ## Problem
 
@@ -51,8 +51,8 @@ Oczekiwana odpowiedź: `{"status":"UP"}`.
 ## Status
 
 - [x] Setup: Spring Boot, PostgreSQL w Dockerze, Flyway, Testcontainers
-- [ ] Schemat bazy w migracjach Flyway
-- [ ] CRUD: studenci, przedmioty, grupy, tury zapisów
+- [x] Schemat bazy w migracjach Flyway
+- [x] CRUD: studenci, przedmioty, grupy, tury zapisów
 - [ ] Dane testowe i CI
 - [ ] Zapisy z regułami R1–R4
 - [ ] Test współbieżności i strategie blokowania
