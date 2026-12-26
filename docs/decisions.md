@@ -27,3 +27,7 @@ Endpointy dziekanatu są pod `/api/admin/...`, a studenta pod `/api/...`. Altern
 ## 2026-12-23: Dzień tygodnia jako enum
 
 W encji grupy dzień tygodnia to `DayOfWeek`, a w bazie liczba od 1 do 7. Zamienia je mały konwerter JPA. Alternatywą był zwykły `Integer`, ale wtedy kod przyjąłby też 9, a liczba 3 nic nie mówi przy czytaniu. Konwerter jest potrzebny, bo JPA domyślnie numeruje enumy od 0, więc poniedziałek złamałby `CHECK` w bazie.
+
+## 2026-12-27: Wartości w SQL tylko jako parametry
+
+Wartości przekazuję do bazy osobno od treści SQL: przez `?` w `JdbcTemplate` i przez parametry w JPA. Alternatywą było sklejanie tekstu zapytania, ale wtedy nazwisko O'Brien zepsułoby zapytanie, a ktoś mógłby wpisać w formularz własny SQL i baza by go wykonała (SQL injection). Sprawdziłem to na działającej aplikacji: `O'Brien` i tekst z `DROP TABLE` zapisują się jako zwykłe nazwiska. Nazw kolumn nie da się przekazać przez `?`, dlatego przy sortowaniu pilnuje ich Spring Data, a błędne pole daje 400 `INVALID_SORT`.
