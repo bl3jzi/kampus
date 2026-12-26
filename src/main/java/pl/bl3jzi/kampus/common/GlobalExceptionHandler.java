@@ -3,6 +3,7 @@ package pl.bl3jzi.kampus.common;
 import java.util.List;
 import org.hibernate.query.sqm.UnknownPathException;
 import org.springframework.dao.DataIntegrityViolationException;
+import org.springframework.dao.InvalidDataAccessApiUsageException;
 import org.springframework.data.core.PropertyReferenceException;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
@@ -41,8 +42,11 @@ public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
         return problem(HttpStatus.BAD_REQUEST, "INVALID_SORT", detail);
     }
 
-    @ExceptionHandler(UnknownPathException.class)
-    ProblemDetail handleUnknownSortFieldInQuery() {
+    @ExceptionHandler(InvalidDataAccessApiUsageException.class)
+    ProblemDetail handleInvalidSort(InvalidDataAccessApiUsageException exception) {
+        if (!isInvalidSort(exception)) {
+            throw exception;
+        }
         return problem(HttpStatus.BAD_REQUEST, "INVALID_SORT", "Unknown sort field");
     }
 
@@ -55,6 +59,11 @@ public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
         ProblemDetail problem = problem(HttpStatus.BAD_REQUEST, "VALIDATION_ERROR", "Request has invalid fields");
         problem.setProperty("errors", errors);
         return handleExceptionInternal(exception, problem, headers, status, request);
+    }
+
+    private boolean isInvalidSort(InvalidDataAccessApiUsageException exception) {
+        return exception.contains(UnknownPathException.class)
+                || String.valueOf(exception.getMessage()).startsWith("Sort expression");
     }
 
     private ProblemDetail problem(HttpStatus status, String code, String detail) {
