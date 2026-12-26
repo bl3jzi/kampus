@@ -31,3 +31,7 @@ W encji grupy dzień tygodnia to `DayOfWeek`, a w bazie liczba od 1 do 7. Zamien
 ## 2026-12-27: Wartości w SQL tylko jako parametry
 
 Wartości przekazuję do bazy osobno od treści SQL: przez `?` w `JdbcTemplate` i przez parametry w JPA. Alternatywą było sklejanie tekstu zapytania, ale wtedy nazwisko O'Brien zepsułoby zapytanie, a ktoś mógłby wpisać w formularz własny SQL i baza by go wykonała (SQL injection). Sprawdziłem to na działającej aplikacji: `O'Brien` i tekst z `DROP TABLE` zapisują się jako zwykłe nazwiska. Nazw kolumn nie da się przekazać przez `?`, dlatego przy sortowaniu pilnuje ich Spring Data, a błędne pole daje 400 `INVALID_SORT`.
+
+## 2026-12-27: Dane testowe przez JdbcTemplate.batchUpdate
+
+Dane testowe wstawiam przez `JdbcTemplate.batchUpdate`, który wysyła wiersze do bazy paczkami. Alternatywą było `saveAll()` z ustawieniem `hibernate.jdbc.batch_size`, ale przy moich encjach ono nie działa. Mają `GenerationType.IDENTITY`, więc id nadaje baza dopiero przy `INSERT`, a Hibernate potrzebuje go od razu i bez żadnego błędu wyłącza paczki. Zmierzyłem wstawianie 2000 studentów na laptopie: `save()` w pętli trwało 2,2–3,3 s, `saveAll()` z `batch_size=50` 0,9–1,3 s, a `batchUpdate` 0,03–0,06 s. Mogłem też zmienić `IDENTITY` na `SEQUENCE`, ale to nowa migracja i zmiana encji tylko dla danych testowych. Kosztem mojego wyboru jest ręcznie pisany SQL, którego kompilator nie sprawdza.
